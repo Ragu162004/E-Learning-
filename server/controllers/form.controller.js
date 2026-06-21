@@ -7,7 +7,6 @@ export const registerCourse = async (req, res) => {
 			return res.status(400).json({ error: "All fields are required." });
 		}
 
-		// Check if already registered by email
 		const existing = await CourseRegistration.findOne({ email });
 		if (existing) {
 			return res.status(409).json({ error: "You have already registered with this email." });
